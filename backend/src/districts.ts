@@ -21,7 +21,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Srikakulam',
     shortCode: 'SKL',
     zone: 'North Coastal',
-    urls: ['https://srikakulam.aprtgsccc.com:7443'],
+    urls: ['https://srikakulam.aprtgsccc.com:7443', 'https://172.30.51.81:7443'],
     tmsServerId: 100,
     vmsServerId: 101,
     servers: [
@@ -34,7 +34,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Vizianagaram',
     shortCode: 'VZM',
     zone: 'North Coastal',
-    urls: ['https://vizainagaram.aprtgsccc.com:7443', 'https://vizianagaram.aprtgsccc.com:7443'],
+    urls: ['https://vizainagaram.aprtgsccc.com:7443', 'https://vizianagaram.aprtgsccc.com:7443', 'https://172.30.48.81:7443'],
     tmsServerId: 1000,
     vmsServerId: 111,
     servers: [
@@ -47,7 +47,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Visakhapatnam',
     shortCode: 'VSP',
     zone: 'North Coastal',
-    urls: ['https://vizag.aprtgsccc.com:7443', 'https://visakhapatnam.aprtgsccc.com:7443'],
+    urls: ['https://vizag.aprtgsccc.com:7443', 'https://visakhapatnam.aprtgsccc.com:7443', 'https://172.30.48.153:7443'],
     tmsServerId: 10,
     vmsServerId: 1,
     servers: [
@@ -60,7 +60,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'East Godavari',
     shortCode: 'EGD',
     zone: 'Godavari Delta',
-    urls: ['https://eastgodavari.aprtgsccc.com:7443'],
+    urls: ['https://eastgodavari.aprtgsccc.com:7443', 'https://172.30.48.214:7443'],
     tmsServerId: 10,
     vmsServerId: 1,
     servers: [
@@ -73,7 +73,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'West Godavari',
     shortCode: 'WGD',
     zone: 'Godavari Delta',
-    urls: ['https://westgodavari.aprtgsccc.com:7443'],
+    urls: ['https://westgodavari.aprtgsccc.com:7443', 'https://172.30.49.20:7443'],
     tmsServerId: 10,
     vmsServerId: 1,
     servers: [
@@ -86,7 +86,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Krishna',
     shortCode: 'KRI',
     zone: 'Central Andhra',
-    urls: ['https://krishna.aprtgsccc.com:7443'],
+    urls: ['https://krishna.aprtgsccc.com:7443', 'https://172.30.114.174:7443'],
     tmsServerId: 100,
     vmsServerId: 11,
     servers: [
@@ -99,7 +99,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Guntur',
     shortCode: 'GNT',
     zone: 'Central Andhra',
-    urls: ['https://guntur.aprtgsccc.com:7443'],
+    urls: ['https://guntur.aprtgsccc.com:7443', 'https://172.30.49.150:7443'],
     tmsServerId: 101,
     vmsServerId: 110,
     servers: [
@@ -112,7 +112,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Prakasam',
     shortCode: 'PRK',
     zone: 'South Coastal',
-    urls: ['https://prakasam.aprtgsccc.com:7443'],
+    urls: ['https://prakasam.aprtgsccc.com:7443', 'https://172.30.49.213:7443'],
     tmsServerId: 100,
     vmsServerId: 11,
     servers: [
@@ -125,7 +125,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Nellore',
     shortCode: 'NLR',
     zone: 'South Coastal',
-    urls: ['https://nellore.aprtgsccc.com:7443'],
+    urls: ['https://nellore.aprtgsccc.com:7443', 'https://172.30.50.20:7443'],
     tmsServerId: 100,
     vmsServerId: 11,
     servers: [
@@ -138,7 +138,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Chittoor',
     shortCode: 'CTR',
     zone: 'Rayalaseema',
-    urls: ['https://chittoor.aprtgsccc.com:7443'],
+    urls: ['https://chittoor.aprtgsccc.com:7443', 'https://172.30.50.219:7443'],
     tmsServerId: 10,
     vmsServerId: 1,
     servers: [
@@ -151,7 +151,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Ananthapur',
     shortCode: 'ATP',
     zone: 'Rayalaseema',
-    urls: ['https://ananthapur.aprtgsccc.com:7443', 'https://anantapur.aprtgsccc.com:7443'],
+    urls: ['https://ananthapur.aprtgsccc.com:7443', 'https://anantapur.aprtgsccc.com:7443', 'https://172.30.51.21:7443'],
     tmsServerId: 10,
     vmsServerId: 1,
     servers: [
@@ -164,7 +164,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Kadapa',
     shortCode: 'KDP',
     zone: 'Rayalaseema',
-    urls: ['https://kadapa.aprtgsccc.com:7443'],
+    urls: ['https://kadapa.aprtgsccc.com:7443', 'https://172.30.50.149:7443'],
     tmsServerId: 10,
     vmsServerId: 1,
     servers: [
@@ -177,7 +177,7 @@ export const AP_DISTRICT_ENDPOINTS: DistrictEndpointConfig[] = [
     name: 'Kurnool',
     shortCode: 'KNL',
     zone: 'Rayalaseema',
-    urls: ['https://kurnool.aprtgsccc.com:7443'],
+    urls: ['https://kurnool.aprtgsccc.com:7443', 'https://172.30.50.85:7443'],
     tmsServerId: 10,
     vmsServerId: 1,
     servers: [

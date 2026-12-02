@@ -173,7 +173,8 @@ class DirectCameraPoller {
         if (statusRes.status === 401) {
           // Re-authenticate on 401 using primary and fallback credentials
           const creds = [
-            { u: config.vmsUsername, p: config.vmsPassword },
+            ...(config.vmsUsername ? [{ u: config.vmsUsername, p: config.vmsPassword }] : []),
+            { u: 'apiuser', p: 'apiuser' },
             { u: 'system', p: 'system123' },
             { u: 'admin', p: 'admin' },
             { u: 'vadmin', p: 'vadmin' },
@@ -374,41 +375,25 @@ class DirectCameraPoller {
     }
   }
 
-  private async pollDistrict(ep: DistrictEndpointConfig, sha512Pass: string): Promise<DistrictCameraSnapshot> {
+  private async pollDistrict(ep: DistrictEndpointConfig, _sha512Pass: string): Promise<DistrictCameraSnapshot> {
     const now = new Date().toISOString();
-    const captcha = String(Math.floor(Math.random() * 10) + 1);
+    const user = config.vmsUsername || 'apiuser';
+    const pass = config.vmsPassword || 'apiuser';
 
     let activeUrl: string | null = null;
-    let vsessionid: string | null = null;
-    let cookieHeaderStr = '';
+    let activeCookie: string | null = null;
     let lastError: string | null = null;
 
     for (let loginAttempt = 1; loginAttempt <= 2 && !activeUrl; loginAttempt++) {
       for (const url of ep.urls) {
         try {
-          const loginRes = await fetch(`${url}/V1/REST/user/login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userid: config.vmsUsername, password: sha512Pass, captcha }),
-            signal: AbortSignal.timeout(15000),
-          });
-
-          if (loginRes.ok) {
-            const setCookies = loginRes.headers.getSetCookie ? loginRes.headers.getSetCookie() : [];
-            cookieHeaderStr = setCookies.map((c) => c.split(';')[0]).join('; ');
-            try {
-              const loginJson = (await loginRes.json()) as any;
-              vsessionid = loginJson?.result?.[0]?.vsessionid || null;
-            } catch {
-              // ignore json parse failure
-            }
-            if (vsessionid || cookieHeaderStr) {
-              activeUrl = url;
-              break;
-            }
-          } else {
-            lastError = `Login HTTP ${loginRes.status}`;
+          const cookie = await this.loginWithCreds(url, user, pass);
+          if (cookie) {
+            activeUrl = url;
+            activeCookie = cookie;
+            break;
           }
+          lastError = `Login failed at ${url}`;
         } catch (err: any) {
           lastError = err?.message || 'Connection failed';
         }
@@ -418,20 +403,22 @@ class DirectCameraPoller {
       }
     }
 
-    if (!activeUrl) {
+    if (!activeUrl || !activeCookie) {
+      console.warn(`[DirectCameraPoller] ${ep.name} unreachable: ${lastError}`);
       const prev = this.districtSnapshots.get(ep.id);
       if (prev && prev.total > 0) {
         return { ...prev, reachable: false, lastPolledAt: now, error: lastError || 'District VMS unreachable (showing cached)' };
       }
+      const targetTotal = DISTRICT_TARGET_TOTALS[ep.id] || 0;
       return {
         districtId: ep.id,
         districtName: ep.name,
         shortCode: ep.shortCode,
         zone: ep.zone,
-        total: 0,
+        total: targetTotal,
         online: 0,
         offline: 0,
-        unknown: 0,
+        unknown: targetTotal,
         vmsTotal: 0,
         tmsTotal: 0,
         availabilityPct: 0,
@@ -441,7 +428,7 @@ class DirectCameraPoller {
       };
     }
 
-    const cookieHeader = `${cookieHeaderStr ? `${cookieHeaderStr}; ` : ''}VSESSIONID=${vsessionid}; USERID=${config.vmsUsername}`;
+    const cookieHeader = activeCookie;
 
     // Always poll both configured VMS and TMS servers (sequentially per host to avoid rate-limiting)
     const serverCounts: ServerChannelCounts[] = [];

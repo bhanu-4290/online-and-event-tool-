@@ -146,10 +146,12 @@ class DirectEventsEngine {
       const sendConnect = () => {
         if (connectSent) return;
         connectSent = true;
+        const user = config.vmsUsername || 'apiuser';
+        const pass = config.vmsPassword || 'apiuser';
         const frame = [
           'CONNECT',
-          `login:${config.vmsUsername}`,
-          `passcode:${config.vmsPassword}`,
+          `login:${user}`,
+          `passcode:${pass}`,
           'accept-version:1.2,1.1,1.0',
           'heart-beat:10000,10000',
           '',
