@@ -134,10 +134,13 @@ class DirectCameraPoller {
       const loginRes = await fetch(`${url}/V1/REST/user/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userid: username, username, password: sha512Pass, captcha }),
+        body: JSON.stringify({ userid: username, password: sha512Pass, captcha }),
         signal: AbortSignal.timeout(15000),
       });
-      if (!loginRes.ok) return null;
+      if (!loginRes.ok) {
+        console.warn(`[DirectCameraPoller] Login HTTP ${loginRes.status} at ${url} for user=${username}`);
+        return null;
+      }
       const setCookies = loginRes.headers.getSetCookie ? loginRes.headers.getSetCookie() : [];
       const cookieHeaderStr = setCookies.map((c) => c.split(';')[0]).join('; ');
       let vsessionid: string | null = null;
