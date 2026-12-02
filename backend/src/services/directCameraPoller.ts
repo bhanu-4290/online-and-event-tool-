@@ -135,7 +135,7 @@ class DirectCameraPoller {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userid: username, password: sha512Pass, captcha }),
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(6000),
       });
       if (!loginRes.ok) {
         console.warn(`[DirectCameraPoller] Login HTTP ${loginRes.status} at ${url} for user=${username}`);
